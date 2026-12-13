@@ -1,0 +1,39 @@
+
+
+
+#page-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: #121212;
+    z-index: 50;
+    transition: opacity 500ms ease-in-out;
+    pointer-events: none;
+}
+
+/* Thẻ món ăn (Velvet Card) */
+.velvet-card {
+    background-color: #1A0508;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    transition: all 300ms ease;
+}
+
+.velvet-card:hover {
+    border-color: rgba(212, 175, 55, 0.6);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.15);
+}
+
+/* Hiệu ứng phóng to ảnh khi hover */
+.menu-card .img-container img {
+    transition: transform 500ms ease;
+}
+
+.menu-card:hover .img-container img {
+    transform: scale(1.1);
+}
+
+/* Tên món ăn đổi màu khi hover */
+.menu-card:hover .ten-mon-an {
+    color: #D4AF37;
+}

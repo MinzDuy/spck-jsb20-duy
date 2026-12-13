@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thực Đơn Tinh Hoa | L'Étoile Duzikay</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./CSS/menu.css">
+     <link rel="icon" type="image/png" sizes="32x32" href="./LOGO/favicon-32x32.png">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        wine: { 800: '#58111A', 900: '#3D0A11', DEFAULT: '#721C28' },
+                        velvet: '#4A0E17',
+                        gold: { light: '#F3E5AB', DEFAULT: '#D4AF37', dark: '#AA820A' },
+                        cream: '#FDFBF7',
+                        charcoal: '#121212'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<div id="booking-modal"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="glass-panel p-8 rounded-xl max-w-lg w-full border border-gold relative animate-fade-in">
+            <button onclick="open" class="absolute top-4 right-4 text-gold hover:text-white text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center mb-6">
+                <span class="text-xs uppercase tracking-widest text-gold font-semibold">L'Étoile Duzikay</span>
+                <h3 class="font-serif text-2xl font-bold text-cream mt-1">Xác Nhận Đặt Bàn Khách Hàng</h3>
+            </div>
+            <p class="text-xs text-gray-300 text-center mb-6">
+                Cảm ơn quý khách đã chọn L'Étoile Duzikay. Bộ phận CSKH sẽ gọi điện thoại xác nhận trong vòng 15 phút.
+            </p>
+            <div class="p-4 bg-wine-900/60 rounded border border-gold/20 mb-6 space-y-2 text-xs">
+                <div class="flex justify-between"><span class="text-gray-400">Trạng Thái:</span> <span
+                        class="text-emerald-400 font-bold">Yêu Cầu Thành Công</span></div>
+                <div class="flex justify-between"><span class="text-gray-400">Ưu Tiên:</span> <span
+                        class="text-gold">View Cửa Kính Thành Phố</span></div>
+            </div>
+            <button onclick="closeBookingModal()"
+                class="w-full py-3 bg-gold text-wine-900 font-bold uppercase text-xs tracking-wider rounded-sm">
+                Hoàn Tất
+            </button>
+        </div>
+    </div>
+
+    <header id="main-header"
+        class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-5 px-6 lg:px-12 border-b border-transparent bg-charcoal/90">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- Logo -->
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div
+                    class="w-10 h-10 rounded-full border border-gold flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-wine-900 transition-all duration-300">
+                    <i class="fa-solid font-serif text-xl font-bold">É</i>
+                </div>
+                <div class="flex flex-col">
+                    <span
+                        class="font-serif text-2xl lg:text-3xl font-bold tracking-widest text-gold leading-none">L'ÉTOILE
+                        DUZIKAY</span>
+                    <span class="text-[9px] tracking-[0.3em] uppercase text-gray-300 font-light mt-1">Haute Cuisine
+                        Française</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm uppercase tracking-widest">
+                <a href="index.html" class="text-cream hover:text-gold transition-colors py-1">Trang Chủ</a>
+                <a href="introducing.html" class="text-cream hover:text-gold transition-colors py-1">Giới Thiệu</a>
+                <a href="menu.html" class="text-cream hover:text-gold transition-colors py-1">Thực Đơn</a>
+                <a href="space.html" class="text-cream hover:text-gold transition-colors py-1">Không Gian</a>
+                <a href="contacting.html" class="text-cream hover:text-gold transition-colors py-1">Liên Hệ</a>
+                <a href="login.html" class="text-cream hover:text-gold transition-colors py-1">Đăng ký</a>
+            </nav>
+
+            <!-- CTA Header Button -->
+            <div class="hidden lg:block">
+                <a href="booking.html"
+                    class="inline-block px-6 py-2.5 border border-gold text-gold hover:bg-gold hover:text-wine-900 font-medium text-xs uppercase tracking-widest transition-all duration-300 rounded-sm shadow-lg shadow-gold/10">
+                    <i class="fa-regular fa-calendar-check mr-2"></i>Đặt Bàn
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-gold text-2xl focus:outline-none">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu"
+            class="hidden md:hidden absolute top-full left-0 w-full bg-wine-900/95 backdrop-blur-xl border-b border-gold/30 py-6 px-8 flex flex-col space-y-4 text-center">
+            <a href="index.html"
+                class="text-cream hover:text-gold text-lg font-serif tracking-wider uppercase py-2">Trang Chủ</a>
+            <a href="introducing.html"
+                class="text-cream hover:text-gold text-lg font-serif tracking-wider uppercase py-2">Giới Thiệu</a>
+        <a href="menu.html"
+                class="text-cream hover:text-gold text-lg font-serif tracking-wider uppercase py-2">Thực Đơn</a>
+                <a href="space.html"
+                    class="text-cream hover:text-gold text-lg font-serif tracking-wider uppercase py-2">Không Gian</a>
+                <a href="contacting.html"
+                    class="text-cream hover:text-gold text-lg font-serif tracking-wider uppercase py-2">Liên Hệ</a>
+                <a href="booking.html"
+                    class="mt-4 px-6 py-3 bg-gold text-wine-900 font-bold uppercase tracking-widest text-sm rounded-sm text-center">
+                    Đặt Bàn Trực Tuyến
+                </a>
+        </div>
+    </header>
+<body class="bg-charcoal text-cream font-sans antialiased selection:bg-wine selection:text-gold pt-28">
+
+    <!-- Section Thực Đơn -->
+    <section class="py-16 px-6 lg:px-12 bg-charcoal">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs uppercase tracking-[0.3em] text-gold font-semibold">Thực Đơn Tinh Hoa</span>
+                <h1 class="font-serif text-4xl sm:text-5xl font-bold text-cream mt-2">Hương Vị Pháp Kinh Điển</h1>
+                <p class="text-gray-400 text-sm mt-3">Được chế biến tinh tế từ nguyên liệu cao cấp nhất thế giới</p>
+                <div class="w-16 h-0.5 bg-gold mx-auto mt-4"></div>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12">
+                <button onclick="filterMenu('all', event)" class="menu-tab-btn active px-6 py-2 rounded-full border border-gold bg-gold text-wine-900 text-xs font-semibold uppercase tracking-wider transition-all">Tất Cả</button>
+
+            </div>
+
+            <!-- Menu Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Starter 1: Foie Gras -->
+                <div class="menu-card starter velvet-card rounded-md overflow-hidden cursor-pointer" 
+                     onclick="openDishModal('Foie Gras Poêlé', 1450000, 'https://images.unsplash.com/photo-1544025162-d76694265947?w=500', 'Gan ngỗng Pháp áp chảo, sốt mứt quả lý chua đen & bánh mì Brioche nướng nấm Truffle.', 'Sauternes Château d\'Yquem')">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="./Foie Gras Poêlé.jpg" alt="Foie Gras Poêlé" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-3 right-3 bg-wine-900/90 text-gold text-xs px-3 py-1 font-serif border border-gold/30 rounded-full">Chef Signature</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-baseline mb-2">
+                            <h3 class="font-serif text-xl font-bold text-cream">Foie Gras Poêlé</h3>
+                            <span class="font-serif text-gold font-bold text-lg">1.450.000 ₫</span>
+                        </div>
+                        <p class="text-xs text-gray-400 italic mb-3">Gan ngỗng Pháp áp chảo, sốt mứt quả lý chua đen & bánh mì Brioche nướng nấm Truffle.</p>
+                        <div class="text-[11px] text-gold/80 flex items-center gap-1">
+                            <i class="fa-solid fa-wine-glass text-[10px]"></i> Gợi ý kết hợp: Sauternes Château d'Yquem
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Starter 2: Escargots -->
+                <div class="menu-card starter velvet-card rounded-md overflow-hidden cursor-pointer"
+                     onclick="openDishModal('Escargots de Bourgogne', 980000, 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?q=80&w=800&auto=format&fit=crop', 'Ốc sên Bourgogne đút lò bơ tỏi, ngò tây Pháp và gia vị thơm ngát truyền thống.', 'Chablis Premier Cru')">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?q=80&w=800&auto=format&fit=crop" alt="Escargots de Bourgogne" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-baseline mb-2">
+                            <h3 class="font-serif text-xl font-bold text-cream">Escargots de Bourgogne</h3>
+                            <span class="font-serif text-gold font-bold text-lg">980.000 ₫</span>
+                        </div>
+                        <p class="text-xs text-gray-400 italic mb-3">Ốc sên Bourgogne đút lò bơ tỏi, ngò tây Pháp và gia vị thơm ngát truyền thống.</p>
+                        <div class="text-[11px] text-gold/80 flex items-center gap-1">
+                            <i class="fa-solid fa-wine-glass text-[10px]"></i> Gợi ý kết hợp: Chablis Premier Cru
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Starter 3: Soupe à l'Oignon -->
+                <div class="menu-card starter velvet-card rounded-md overflow-hidden cursor-pointer"
+                     onclick="openDishModal('Soupe à l\'Oignon', 650000, 'https://images.unsplash.com/photo-1547592166-23ac45744acd?q=80&w=800&auto=format&fit=crop', 'Súp hành tây kiểu Pháp ninh hầm 12 tiếng, phủ phô mai Gruyère đút lò giòn rụm.', 'Pinot Noir Bourgogne')">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?q=80&w=800&auto=format&fit=crop" alt="Soupe à l'Oignon" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-baseline mb-2">
+                            <h3 class="font-serif text-xl font-bold text-cream">Soupe à l'Oignon</h3>
+                            <span class="font-serif text-gold font-bold text-lg">650.000 ₫</span>
+                        </div>
+                        <p class="text-xs text-gray-400 italic mb-3">Súp hành tây kiểu Pháp ninh hầm 12 tiếng, phủ phô mai Gruyère đút lò giòn rụm.</p>
+                        <div class="text-[11px] text-gold/80 flex items-center gap-1">
+                            <i class="fa-solid fa-wine-glass text-[10px]"></i> Gợi ý kết hợp: Pinot Noir Bourgogne
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main 1: Filet Mignon -->
+                <div class="menu-card main velvet-card rounded-md overflow-hidden cursor-pointer"
+                     onclick="openDishModal('Filet Mignon au Poivre', 2850000, 'https://images.unsplash.com/photo-1558030006-450675393462?q=80&w=800&auto=format&fit=crop', 'Thịt thăn bò Wagyu A5 nướng than hoa, sốt tiêu xanh Cognac & khoai tây nghiền Truffle.', 'Bordeaux Grand Cru Classé')">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1558030006-450675393462?q=80&w=800&auto=format&fit=crop" alt="Filet Mignon au Poivre" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-3 right-3 bg-wine-900/90 text-gold text-xs px-3 py-1 font-serif border border-gold/30 rounded-full">Bestseller</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-baseline mb-2">
+                            <h3 class="font-serif text-xl font-bold text-cream">Filet Mignon au Poivre</h3>
+                            <span class="font-serif text-gold font-bold text-lg">2.850.000 ₫</span>
+                        </div>
+                        <p class="text-xs text-gray-400 italic mb-3">Thịt thăn bò Wagyu A5 nướng than hoa, sốt tiêu xanh Cognac & khoai tây nghiền Truffle.</p>
+                        <div class="text-[11px] text-gold/80 flex items-center gap-1">
+                            <i class="fa-solid fa-wine-glass text-[10px]"></i> Gợi ý kết hợp: Bordeaux Grand Cru Classé
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main 2: Magret de Canard -->
+                <div class="menu-card main velvet-card rounded-md overflow-hidden cursor-pointer"
+                     onclick="openDishModal('Magret de Canard à l\'Orange', 1650000, 'https://images.unsplash.com/photo-1514944298352-fff687f6e93d?q=80&w=800&auto=format&fit=crop', 'Ức vịt áp chảo da giòn mềm mọng, kết hợp cùng sốt cam Grand Marnier thanh ngọt tinh tế.', 'Côtes du Rhône Rouge')">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="./magret de canard.jpg" alt="Magret de Canard" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-3 right-3 bg-wine-900/90 text-gold text-xs px-3 py-1 font-serif border border-gold/30 rounded-full">Mới</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-baseline mb-2">
+                            <h3 class="font-serif text-xl font-bold text-cream">Magret de Canard</h3>
+                            <span class="font-serif text-gold font-bold text-lg">1.650.000 ₫</span>
+                        </div>
+                        <p class="text-xs text-gray-400 italic mb-3">Ức vịt áp chảo da giòn mềm mọng, kết hợp cùng sốt cam Grand Marnier thanh ngọt tinh tế.</p>
+                        <div class="text-[11px] text-gold/80 flex items-center gap-1">
+                            <i class="fa-solid fa-wine-glass text-[10px]"></i> Gợi ý kết hợp: Côtes du Rhône Rouge
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main 3: Coq au Vin -->
+                <div class="menu-card main velvet-card rounded-md overflow-hidden cursor-pointer"
+                     onclick="openDishModal('Coq au Vin', 1350000, 'https://images.unsplash.com/photo-1600891964599-f61ba0e24092?q=80&w=800&auto=format&fit=crop', 'Gà hầm chậm trong rượu vang đỏ Burgundy nguyên chất cùng thịt xông khói, nấm mỡ và hành củ nhỏ.', 'Burgundy Pinot Noir')">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?q=80&w=800&auto=format&fit=crop" alt="Coq au Vin" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-baseline mb-2">
+                            <h3 class="font-serif text-xl font-bold text-cream">Coq au Vin</h3>
+                            <span class="font-serif text-gold font-bold text-lg">1.350.000 ₫</span>
+                        </div>
+                        <p class="text-xs text-gray-400 italic mb-3">Gà hầm chậm trong rượu vang đỏ Burgundy nguyên chất cùng thịt xông khói, nấm mỡ và hành củ nhỏ.</p>
+                        <div class="text-[11px] text-gold/80 flex items-center gap-1">
+                            <i class="fa-solid fa-wine-glass text-[10px]"></i> Gợi ý kết hợp: Burgundy Pinot Noir
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main 4: Bouillabaisse -->
+                <div class="menu-card main velvet-card rounded-md overflow-hidden cursor-pointer"
+                     onclick="openDishModal('Bouillabaisse Marseillaise', 2100000, 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?q=80&w=800&auto=format&fit=crop', 'Súp hải sản trứ danh miền Nam nước Pháp gồm cá tuyết, tôm hùm baby, vẹm xanh nấu cùng nghệ tây và sốt Rouille.', 'White Côtes de Provence')">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?q=80&w=800&auto=format&fit=crop" alt="Bouillabaisse" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-3 right-3 bg-wine-900/90 text-gold text-xs px-3 py-1 font-serif border border-gold/30 rounded-full">Đặc Sản</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-baseline mb-2">
+                            <h3 class="font-serif text-xl font-bold text-cream">Bouillabaisse</h3>
+                            <span class="font-serif text-gold font-bold text-lg">2.100.000 ₫</span>
+                        </div>
+                        <p class="text-xs text-gray-400 italic mb-3">Súp hải sản trứ danh miền Nam nước Pháp gồm cá tuyết, tôm hùm baby, vẹm xanh nấu cùng nghệ tây và sốt Rouille.</p>
+                        <div class="text-[11px] text-gold/80 flex items-center gap-1">
+                            <i class="fa-solid fa-wine-glass text-[10px]"></i> Gợi ý kết hợp: White Côtes de Provence
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dessert 1: Crème Brûlée -->
+                <div class="menu-card dessert velvet-card rounded-md overflow-hidden cursor-pointer"
+                     onclick="openDishModal('Crème Brûlée à la Vanille', 420000, 'https://images.unsplash.com/photo-1470124182917-cc6e71b22ecc?q=80&w=800&auto=format&fit=crop', 'Bánh kem đốt giòn đường caramen với vani nguyên hạt nhập khẩu từ Madagascar.', 'Champagne Brut Rose')">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1470124182917-cc6e71b22ecc?q=80&w=800&auto=format&fit=crop" alt="Crème Brûlée" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-baseline mb-2">
+                            <h3 class="font-serif text-xl font-bold text-cream">Crème Brûlée à la Vanille</h3>
+                            <span class="font-serif text-gold font-bold text-lg">420.000 ₫</span>
+                        </div>
+                        <p class="text-xs text-gray-400 italic mb-3">Bánh kem đốt giòn đường caramen với vani nguyên hạt nhập khẩu từ Madagascar.</p>
+                        <div class="text-[11px] text-gold/80 flex items-center gap-1">
+                            <i class="fa-solid fa-wine-glass text-[10px]"></i> Gợi ý kết hợp: Champagne Brut Rose
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dessert 2: Tarte Tatin -->
+                <div class="menu-card dessert velvet-card rounded-md overflow-hidden cursor-pointer"
+                     onclick="openDishModal('Tarte Tatin', 480000, 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=800&auto=format&fit=crop', 'Bánh tart táo ngược caramel hóa thơm ngậy, ăn kèm một viên kem vani Pháp lạnh nguyên chất.', 'Calvados Apple Brandy')">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=800&auto=format&fit=crop" alt="Tarte Tatin" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-baseline mb-2">
+                            <h3 class="font-serif text-xl font-bold text-cream">Tarte Tatin</h3>
+                            <span class="font-serif text-gold font-bold text-lg">480.000 ₫</span>
+                        </div>
+                        <p class="text-xs text-gray-400 italic mb-3">Bánh tart táo ngược caramel hóa thơm ngậy, ăn kèm một viên kem vani Pháp lạnh nguyên chất.</p>
+                        <div class="text-[11px] text-gold/80 flex items-center gap-1">
+                            <i class="fa-solid fa-wine-glass text-[10px]"></i> Gợi ý kết hợp: Calvados Apple Brandy
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wine 1: Château Margaux -->
+                <div class="menu-card wine velvet-card rounded-md overflow-hidden cursor-pointer"
+                     onclick="openDishModal('Château Margaux (2015)', 38000000, 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?q=80&w=800&auto=format&fit=crop', 'Chai vang huyền thoại từ Bordeaux với hương thơm quý phái của hoa tuyết tùng và mâm xôi.', 'Dung tích: 750ml - Phù hợp món chính')">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?q=80&w=800&auto=format&fit=crop" alt="Château Margaux 2015" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-3 right-3 bg-wine-900/90 text-gold text-xs px-3 py-1 font-serif border border-gold/30 rounded-full">Grand Vin</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-baseline mb-2">
+                            <h3 class="font-serif text-xl font-bold text-cream">Château Margaux (2015)</h3>
+                            <span class="font-serif text-gold font-bold text-lg">38.000.000 ₫</span>
+                        </div>
+                        <p class="text-xs text-gray-400 italic mb-3">Chai vang huyền thoại từ Bordeaux với hương thơm quý phái của hoa tuyết tùng và mâm xôi.</p>
+                        <div class="text-[11px] text-gold/80 flex items-center gap-1">
+                            <i class="fa-solid fa-wine-glass text-[10px]"></i> Dung tích: 750ml - Phù hợp món chính
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+
+            <div class="mt-12 text-center">
+                <button class="px-8 py-3 border border-gold text-gold hover:bg-gold hover:text-wine-900 text-xs font-semibold uppercase tracking-widest transition-all rounded-sm">
+                    <i class="fa-solid fa-file-pdf mr-2"></i>Tải Thực Đơn Đầy Đủ (PDF)
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Chi Tiết Món Ăn & Chọn Số Lượng -->
+    <div id="dishModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm hidden transition-opacity duration-300 opacity-0">
+        <div class="bg-charcoal border border-gold/40 rounded-lg max-w-lg w-full overflow-hidden shadow-2xl transform transition-transform duration-300 scale-95" id="modalContainer">
+            <!-- Header Modal -->
+            <div class="relative h-64 overflow-hidden">
+                <img id="modalImage" src="" alt="" class="w-full h-full object-cover">
+                <button onclick="closeDishModal()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-charcoal/80 text-cream hover:text-gold border border-gold/30 flex items-center justify-center transition-all">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <!-- Body Modal -->
+            <div class="p-6 space-y-4">
+                <div>
+                    <h2 id="modalTitle" class="font-serif text-2xl font-bold text-cream"></h2>
+                    <p id="modalDescription" class="text-sm text-gray-300 italic mt-1"></p>
+                </div>
+
+                <div id="modalPairingContainer" class="text-xs text-gold/90 flex items-center gap-2 border-y border-gold/20 py-2">
+                    <i class="fa-solid fa-wine-glass"></i>
+                    <span id="modalPairing"></span>
+                </div>
+
+                <!-- Đơn giá -->
+                <div class="flex justify-between items-center text-sm text-gray-300">
+                    <span>Đơn giá:</span>
+                    <span id="modalUnitPrice" class="font-serif text-gold font-semibold"></span>
+                </div>
+
+                <!-- Chọn Số Lượng -->
+                <div class="flex justify-between items-center bg-wine-900/40 p-3 rounded-md border border-gold/20">
+                    <span class="text-sm font-medium">Số lượng:</span>
+                    <div class="flex items-center gap-3">
+                        <button onclick="updateQuantity(-1)" class="w-8 h-8 rounded border border-gold/40 flex items-center justify-center text-gold hover:bg-gold hover:text-wine-900 transition-all font-bold">-</button>
+                        <span id="modalQuantity" class="w-8 text-center font-bold text-cream">1</span>
+                        <button onclick="updateQuantity(1)" class="w-8 h-8 rounded border border-gold/40 flex items-center justify-center text-gold hover:bg-gold hover:text-wine-900 transition-all font-bold">+</button>
+                    </div>
+                </div>
+
+                <!-- Tổng tiền -->
+                <div class="flex justify-between items-center pt-2">
+                    <span class="text-base font-semibold">Tổng tiền:</span>
+                    <span id="modalTotalPrice" class="font-serif text-2xl font-bold text-gold"></span>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex gap-3 pt-2">
+                    <button onclick="closeDishModal()" class="w-1/2 py-3 border border-gold/40 text-cream hover:bg-wine-900/60 text-xs font-semibold uppercase tracking-wider rounded transition-all">
+                        Đóng
+                    </button>
+                    <button onclick="confirmOrder()" class="w-1/2 py-3 bg-gradient-to-r from-gold via-gold-light to-gold-dark text-wine-900 text-xs font-bold uppercase tracking-wider rounded hover:shadow-[0_0_15px_rgba(212,175,55,0.4)] transition-all">
+                        Thêm Vào Đặt Bàn
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+             <footer id="contact" class="bg-wine-900 border-t border-gold/30 text-gray-300 pt-16 pb-8 px-6 lg:px-12">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+            <!-- Brand Info -->
+            <div class="space-y-4">
+                <a href="index.html" class="flex items-center gap-3">
+                    <div
+                        class="w-9 h-9 rounded-full border border-gold flex items-center justify-center text-gold font-serif font-bold">
+                        É</div>
+                    <span class="font-serif text-xl font-bold tracking-widest text-gold">L'ÉTOILE DUZIKAY</span>
+                </a>
+                <p class="text-xs text-gray-400 leading-relaxed">
+                    Đỉnh cao ẩm thực Pháp giữa tầng mây. Nơi mang lại trải nghiệm Fine Dining lãng mạn và đẳng cấp nhất
+                    thành phố.
+                </p>
+                <div class="flex space-x-4 pt-2">
+                    <a href="#"
+                        class="w-8 h-8 rounded-full border border-gold/40 flex items-center justify-center text-gold hover:bg-gold hover:text-wine-900 transition-colors text-xs"><i
+                            class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"
+                        class="w-8 h-8 rounded-full border border-gold/40 flex items-center justify-center text-gold hover:bg-gold hover:text-wine-900 transition-colors text-xs"><i
+                            class="fa-brands fa-instagram"></i></a>
+                    <a href="#"
+                        class="w-8 h-8 rounded-full border border-gold/40 flex items-center justify-center text-gold hover:bg-gold hover:text-wine-900 transition-colors text-xs"><i
+                            class="fa-brands fa-tripadvisor"></i></a>
+                </div>
+            </div>
+
+            <!-- Hours -->
+            <div>
+                <h4 class="font-serif text-gold font-bold text-lg mb-4">Giờ Mở Cửa</h4>
+                <ul class="space-y-2 text-xs text-gray-400">
+                    <li class="flex justify-between border-b border-gold/10 pb-1">
+                        <span>Thứ Hai - Thứ Sáu:</span>
+                        <span class="text-cream">17:00 - 23:30</span>
+                    </li>
+                    <li class="flex justify-between border-b border-gold/10 pb-1">
+                        <span>Thứ Bảy - Chủ Nhật:</span>
+                        <span class="text-cream">11:30 - 23:30</span>
+                    </li>
+                    <li class="flex justify-between text-gold">
+                        <span>Khung giờ ngắm hoàng hôn:</span>
+                        <span>17:30 - 18:30</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Contact Information -->
+            <div>
+                <h4 class="font-serif text-gold font-bold text-lg mb-4">Thông Tin Liên Hệ</h4>
+                <ul class="space-y-3 text-xs text-gray-400">
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-location-dot text-gold mt-0.5"></i>
+                        <span>Tầng 81, Tòa Nhà Sky Tower, Trung Tâm Thành Phố Hồ Chí Minh</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-phone text-gold"></i>
+                        <span>Hotline Đặt Bàn: +84 (0) 936 934 510</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-envelope text-gold"></i>
+                        <span>Email: md.ne1402@gmail.com</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Dresscode & Rules -->
+            <div>
+                <h4 class="font-serif text-gold font-bold text-lg mb-4">Quy Định Trang Phục</h4>
+                <p class="text-xs text-gray-400 leading-relaxed mb-3">
+                    Để đảm bảo trải nghiệm lưu giữ khoảnh khắc sang trọng nhất cho quý khách, nhà hàng áp dụng quy chuẩn
+                    trang phục:
+                </p>
+                <span
+                    class="inline-block px-3 py-1 border border-gold/30 bg-wine-800/40 text-gold text-[11px] rounded-sm">
+                    Smart Casual / Elegant Attire
+                </span>
+            </div>
+        </div>
+
+        <div
+            class="max-w-7xl mx-auto border-t border-gold/20 pt-6 flex flex-col sm:flex-row justify-between items-center text-[11px] text-gray-500">
+            <p>&copy; 2026 L'Étoile Duzikay Fine Dining Restaurant. All rights reserved.</p>
+            <div class="flex space-x-6 mt-4 sm:mt-0">
+                <a href="#" class="hover:text-gold">Chính sách bảo mật</a>
+                <a href="#" class="hover:text-gold">Điều khoản dịch vụ</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    
+    <!-- Script Điều Khiển Modal & Số Lượng -->
+    <script>
+        let currentUnitPrice = 0;
+        let currentQuantity = 1;
+        let currentDishName = '';
+
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('vi-VN').format(amount) + ' ₫';
+        }
+
+        function openDishModal(title, price, imageSrc, description, pairing) {
+            currentDishName = title;
+            currentUnitPrice = price;
+            currentQuantity = 1;
+
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalDescription').innerText = description;
+            document.getElementById('modalImage').src = imageSrc;
+            document.getElementById('modalPairing').innerText = pairing;
+            document.getElementById('modalUnitPrice').innerText = formatCurrency(price);
+            
+            updateModalCalculation();
+
+            const modal = document.getElementById('dishModal');
+            const modalContainer = document.getElementById('modalContainer');
+            
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modalContainer.classList.remove('scale-95');
+                modalContainer.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeDishModal() {
+            const modal = document.getElementById('dishModal');
+            const modalContainer = document.getElementById('modalContainer');
+
+            modal.classList.add('opacity-0');
+            modalContainer.classList.remove('scale-100');
+            modalContainer.classList.add('scale-95');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function updateQuantity(change) {
+            if (currentQuantity + change >= 1) {
+                currentQuantity += change;
+                updateModalCalculation();
+            }
+        }
+
+        function updateModalCalculation() {
+            document.getElementById('modalQuantity').innerText = currentQuantity;
+            const total = currentUnitPrice * currentQuantity;
+            document.getElementById('modalTotalPrice').innerText = formatCurrency(total);
+        }
+
+        function confirmOrder() {
+            const total = currentUnitPrice * currentQuantity;
+            alert(`Đã chọn: ${currentQuantity}x ${currentDishName}\nTổng tiền: ${formatCurrency(total)}`);
+            closeDishModal();
+        }
+
+        document.getElementById('dishModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeDishModal();
+            }
+        });
+    </script>
+</body>
+</html>s

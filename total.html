@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Étoile Duzikay | Đỉnh Cao Ẩm Thực Pháp Giữa Tầng Mây</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+     <link rel="icon" type="image/png" sizes="32x32" href="./LOGO/favicon-32x32.png">
+
+
+
+    <!-- Booking Modal Dynamic Popup -->
+    <div id="booking-modal"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="glass-panel p-8 rounded-xl max-w-lg w-full border border-gold relative animate-fade-in">
+            <button onclick="open" class="absolute top-4 right-4 text-gold hover:text-white text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center mb-6">
+                <span class="text-xs uppercase tracking-widest text-gold font-semibold">L'Étoile Duzikay</span>
+                <h3 class="font-serif text-2xl font-bold text-cream mt-1">Xác Nhận Đặt Bàn Khách Hàng</h3>
+            </div>
+            <p class="text-xs text-gray-300 text-center mb-6">
+                Cảm ơn quý khách đã chọn L'Étoile Duzikay. Bộ phận CSKH sẽ gọi điện thoại xác nhận trong vòng 15 phút.
+            </p>
+            <div class="p-4 bg-wine-900/60 rounded border border-gold/20 mb-6 space-y-2 text-xs">
+                <div class="flex justify-between"><span class="text-gray-400">Trạng Thái:</span> <span
+                        class="text-emerald-400 font-bold">Yêu Cầu Thành Công</span></div>
+                <div class="flex justify-between"><span class="text-gray-400">Ưu Tiên:</span> <span
+                        class="text-gold">View Cửa Kính Thành Phố</span></div>
+            </div>
+            <button onclick="closeBookingModal()"
+                class="w-full py-3 bg-gold text-wine-900 font-bold uppercase text-xs tracking-wider rounded-sm">
+                Hoàn Tất
+            </button>
+        </div>
+    </div>
+
+    <header id="main-header"
+        class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-5 px-6 lg:px-12 border-b border-transparent bg-charcoal/90">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- Logo -->
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div
+                    class="w-10 h-10 rounded-full border border-gold flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-wine-900 transition-all duration-300">
+                    <i class="fa-solid font-serif text-xl font-bold">É</i>
+                </div>
+                <div class="flex flex-col">
+                    <span
+                        class="font-serif text-2xl lg:text-3xl font-bold tracking-widest text-gold leading-none">L'ÉTOILE
+                        DUZIKAY</span>
+                    <span class="text-[9px] tracking-[0.3em] uppercase text-gray-300 font-light mt-1">Haute Cuisine
+                        Française</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm uppercase tracking-widest">
+                <a href="index.html" class="text-cream hover:text-gold transition-colors py-1">Trang Chủ</a>
+                <a href="introducing.html" class="text-cream hover:text-gold transition-colors py-1">Giới Thiệu</a>
+                <a href="menu.html" class="text-cream hover:text-gold transition-colors py-1">Thực Đơn</a>
+                <a href="space.html" class="text-cream hover:text-gold transition-colors py-1">Không Gian</a>
+                <a href="contacting.html" class="text-cream hover:text-gold transition-colors py-1">Liên Hệ</a>
+                <a href="login.html" class="text-cream hover:text-gold transition-colors py-1">Đăng ký</a>
+            </nav>
+
+            <!-- CTA Header Button -->
+            <div class="hidden lg:block">
+                <a href="./booking.html"
+                    class="inline-block px-6 py-2.5 border border-gold text-gold hover:bg-gold hover:text-wine-900 font-medium text-xs uppercase tracking-widest transition-all duration-300 rounded-sm shadow-lg shadow-gold/10">
+                    <i class="fa-regular fa-calendar-check mr-2"></i>Đặt Bàn
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-gold text-2xl focus:outline-none">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu"
+            class="hidden md:hidden absolute top-full left-0 w-full bg-wine-900/95 backdrop-blur-xl border-b border-gold/30 py-6 px-8 flex flex-col space-y-4 text-center">
+            <a href="index.html"
+                class="text-cream hover:text-gold text-lg font-serif tracking-wider uppercase py-2">Trang Chủ</a>
+            <a href="introducing.html"
+                class="text-cream hover:text-gold text-lg font-serif tracking-wider uppercase py-2">Giới Thiệu</a>
+        <a href="menu.html"
+                class="text-cream hover:text-gold text-lg font-serif tracking-wider uppercase py-2">Thực Đơn</a>
+                <a href="space.html"
+                    class="text-cream hover:text-gold text-lg font-serif tracking-wider uppercase py-2">Không Gian</a>
+                <a href="contacting.html"
+                    class="text-cream hover:text-gold text-lg font-serif tracking-wider uppercase py-2">Liên Hệ</a>
+                <a href="booking.html"
+                    class="mt-4 px-6 py-3 bg-gold text-wine-900 font-bold uppercase tracking-widest text-sm rounded-sm text-center">
+                    Đặt Bàn Trực Tuyến
+                </a>
+        </div>
+    </header>
+
+
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        wine: { 800: '#58111A', 900: '#3D0A11', DEFAULT: '#721C28' },
+                        velvet: '#4A0E17',
+                        gold: { light: '#F3E5AB', DEFAULT: '#D4AF37', dark: '#AA820A' },
+                        cream: '#FDFBF7',
+                        charcoal: '#121212'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body
+
+
+
+
+
+
+
+
+    class="bg-charcoal text-cream font-sans antialiased selection:bg-wine selection:text-gold overflow-x-hidden pt-20">
+
+    <!-- Header -->
+    <!-- Thêm nội dung includes/header.html vào đây -->
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-24 pb-16 px-4 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=2069&auto=format&fit=crop"
+                alt="L'Étoile Céleste Atmosphere"
+                class="w-full h-full object-cover object-center scale-105 animate-pulse"
+                style="animation-duration: 20s;">
+            <div class="absolute inset-0 bg-gradient-to-r from-wine-900/90 via-charcoal/80 to-charcoal/90"></div>
+            <div
+                class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-transparent via-charcoal/60 to-charcoal">
+            </div>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto text-center px-4 mt-8">
+            <div
+                class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold/40 bg-wine-900/60 backdrop-blur-md mb-6 animate-fade-in">
+                <i class="fa-solid fa-star text-gold text-xs"></i>
+                <span class="text-xs uppercase tracking-[0.25em] text-gold font-medium">Trải nghiệm Fine Dining Tầng
+                    High-Rise</span>
+                <i class="fa-solid fa-star text-gold text-xs"></i>
+            </div>
+
+            <h1
+                class="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight text-cream mb-6 leading-none">
+                L'Étoile Duzikay
+            </h1>
+
+            <p
+                class="font-serif italic text-xl sm:text-2xl md:text-3xl text-gold-light max-w-3xl mx-auto mb-8 font-light">
+                "Đỉnh Cao Ẩm Thực Pháp Giữa Tầng Mây"
+            </p>
+
+            <p class="text-sm sm:text-base text-gray-300 max-w-2xl mx-auto mb-10 font-light leading-relaxed">
+                Tọa lạc trên đỉnh thành phố rực rỡ, L'Étoile Duzikay mang tới hành trình đánh thức mọi giác quan với
+                nghệ thuật ẩm thực Pháp tinh tế, rượu vang thượng hạng và tầm nhìn panorama tuyệt mỹ.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-5">
+                <a href="./booking.html"
+                    class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-gold via-gold-light to-gold-dark text-wine-900 font-bold uppercase tracking-widest text-sm rounded-sm hover:shadow-[0_0_25px_rgba(212,175,55,0.5)] transition-all duration-300 transform hover:-translate-y-0.5 text-center">
+                    <i class="fa-solid fa-utensils mr-2"></i>Đặt Bàn Ngay
+                </a>
+
+                <a href="./menu.html"
+                    class="w-full sm:w-auto px-8 py-4 border border-gold/60 text-cream hover:bg-wine-900/80 hover:border-gold font-medium uppercase tracking-widest text-sm rounded-sm transition-all duration-300 backdrop-blur-sm text-center">
+                    Khám Phá Menu
+                </a>
+            </div>
+
+            <div
+                class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16 pt-8 border-t border-gold/20 max-w-4xl mx-auto text-left sm:text-center">
+                <div class="flex flex-col items-center sm:items-center">
+                    <span class="font-serif text-gold text-2xl font-bold">Top 81</span>
+                    <span class="text-xs text-gray-400 uppercase tracking-wider mt-1">Tầng Cao Nhất</span>
+                </div>
+                <div class="flex flex-col items-center sm:items-center">
+                    <span class="font-serif text-gold text-2xl font-bold">360°</span>
+                    <span class="text-xs text-gray-400 uppercase tracking-wider mt-1">View Panorama</span>
+                </div>
+                <div class="flex flex-col items-center sm:items-center">
+                    <span class="font-serif text-gold text-2xl font-bold">Michelin Star</span>
+                    <span class="text-xs text-gray-400 uppercase tracking-wider mt-1">Bếp Trưởng Pháp</span>
+                </div>
+                <div class="flex flex-col items-center sm:items-center">
+                    <span class="font-serif text-gold text-2xl font-bold">500+</span>
+                    <span class="text-xs text-gray-400 uppercase tracking-wider mt-1">Dòng Rượu Vang</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <!-- Thêm nội dung includes/footer.html vào đây -->
+         <footer id="contact" class="bg-wine-900 border-t border-gold/30 text-gray-300 pt-16 pb-8 px-6 lg:px-12">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+            <!-- Brand Info -->
+            <div class="space-y-4">
+                <a href="index.html" class="flex items-center gap-3">
+                    <div
+                        class="w-9 h-9 rounded-full border border-gold flex items-center justify-center text-gold font-serif font-bold">
+                        É</div>
+                    <span class="font-serif text-xl font-bold tracking-widest text-gold">L'ÉTOILE DUZIKAY</span>
+                </a>
+                <p class="text-xs text-gray-400 leading-relaxed">
+                    Đỉnh cao ẩm thực Pháp giữa tầng mây. Nơi mang lại trải nghiệm Fine Dining lãng mạn và đẳng cấp nhất
+                    thành phố.
+                </p>
+                <div class="flex space-x-4 pt-2">
+                    <a href="#"
+                        class="w-8 h-8 rounded-full border border-gold/40 flex items-center justify-center text-gold hover:bg-gold hover:text-wine-900 transition-colors text-xs"><i
+                            class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"
+                        class="w-8 h-8 rounded-full border border-gold/40 flex items-center justify-center text-gold hover:bg-gold hover:text-wine-900 transition-colors text-xs"><i
+                            class="fa-brands fa-instagram"></i></a>
+                    <a href="#"
+                        class="w-8 h-8 rounded-full border border-gold/40 flex items-center justify-center text-gold hover:bg-gold hover:text-wine-900 transition-colors text-xs"><i
+                            class="fa-brands fa-tripadvisor"></i></a>
+                </div>
+            </div>
+
+            <!-- Hours -->
+            <div>
+                <h4 class="font-serif text-gold font-bold text-lg mb-4">Giờ Mở Cửa</h4>
+                <ul class="space-y-2 text-xs text-gray-400">
+                    <li class="flex justify-between border-b border-gold/10 pb-1">
+                        <span>Thứ Hai - Thứ Sáu:</span>
+                        <span class="text-cream">17:00 - 23:30</span>
+                    </li>
+                    <li class="flex justify-between border-b border-gold/10 pb-1">
+                        <span>Thứ Bảy - Chủ Nhật:</span>
+                        <span class="text-cream">11:30 - 23:30</span>
+                    </li>
+                    <li class="flex justify-between text-gold">
+                        <span>Khung giờ ngắm hoàng hôn:</span>
+                        <span>17:30 - 18:30</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Contact Information -->
+            <div>
+                <h4 class="font-serif text-gold font-bold text-lg mb-4">Thông Tin Liên Hệ</h4>
+                <ul class="space-y-3 text-xs text-gray-400">
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-location-dot text-gold mt-0.5"></i>
+                        <span>Tầng 81, Tòa Nhà Sky Tower, Trung Tâm Thành Phố Hồ Chí Minh</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-phone text-gold"></i>
+                        <span>Hotline Đặt Bàn: +84 (0) 936 934 510</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-envelope text-gold"></i>
+                        <span>Email: md.ne1402@gmail.com</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Dresscode & Rules -->
+            <div>
+                <h4 class="font-serif text-gold font-bold text-lg mb-4">Quy Định Trang Phục</h4>
+                <p class="text-xs text-gray-400 leading-relaxed mb-3">
+                    Để đảm bảo trải nghiệm lưu giữ khoảnh khắc sang trọng nhất cho quý khách, nhà hàng áp dụng quy chuẩn
+                    trang phục:
+                </p>
+                <span
+                    class="inline-block px-3 py-1 border border-gold/30 bg-wine-800/40 text-gold text-[11px] rounded-sm">
+                    Smart Casual / Elegant Attire
+                </span>
+            </div>
+        </div>
+
+        <div
+            class="max-w-7xl mx-auto border-t border-gold/20 pt-6 flex flex-col sm:flex-row justify-between items-center text-[11px] text-gray-500">
+            <p>&copy; 2026 L'Étoile Duzikay Fine Dining Restaurant. All rights reserved.</p>
+            <div class="flex space-x-6 mt-4 sm:mt-0">
+                <a href="#" class="hover:text-gold">Chính sách bảo mật</a>
+                <a href="#" class="hover:text-gold">Điều khoản dịch vụ</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

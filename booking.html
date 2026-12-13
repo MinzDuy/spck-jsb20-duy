@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt Bàn Trực Tuyến | L'Étoile Duzikay</title>
+    
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="icon" type="image/png" sizes="32x32" href="./LOGO/favicon-32x32.png">
+
+    <!-- Tailwind CDN & Config -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        wine: { 800: '#58111A', 900: '#3D0A11', DEFAULT: '#721C28' },
+                        velvet: '#4A0E17',
+                        gold: { light: '#F3E5AB', DEFAULT: '#D4AF37', dark: '#AA820A' },
+                        cream: '#FDFBF7',
+                        charcoal: '#121212'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Style CSS riêng cho các class custom -->
+    <link rel="stylesheet" href="./CSS/booking.css">
+</head>
+<div id="booking-modal"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="glass-panel p-8 rounded-xl max-w-lg w-full border border-gold relative animate-fade-in">
+            <button onclick="open" class="absolute top-4 right-4 text-gold hover:text-white text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center mb-6">
+                <span class="text-xs uppercase tracking-widest text-gold font-semibold">L'Étoile Duzikay</span>
+                <h3 class="font-serif text-2xl font-bold text-cream mt-1">Xác Nhận Đặt Bàn Khách Hàng</h3>
+            </div>
+            <p class="text-xs text-gray-300 text-center mb-6">
+                Cảm ơn quý khách đã chọn L'Étoile Duzikay. Bộ phận CSKH sẽ gọi điện thoại xác nhận trong vòng 15 phút.
+            </p>
+            <div class="p-4 bg-wine-900/60 rounded border border-gold/20 mb-6 space-y-2 text-xs">
+                <div class="flex justify-between"><span class="text-gray-400">Trạng Thái:</span> <span
+                        class="text-emerald-400 font-bold">Yêu Cầu Thành Công</span></div>
+                <div class="flex justify-between"><span class="text-gray-400">Ưu Tiên:</span> <span
+                        class="text-gold">View Cửa Kính Thành Phố</span></div>
+            </div>
+            <button onclick="closeBookingModal()"
+                class="w-full py-3 bg-gold text-wine-900 font-bold uppercase text-xs tracking-wider rounded-sm">
+                Hoàn Tất
+            </button>
+        </div>
+    </div>
+
+    <header id="main-header"
+        class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-5 px-6 lg:px-12 border-b border-transparent bg-charcoal/90">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- Logo -->
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div
+                    class="w-10 h-10 rounded-full border border-gold flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-wine-900 transition-all duration-300">
+                    <i class="fa-solid font-serif text-xl font-bold">É</i>
+                </div>
+                <div class="flex flex-col">
+                    <span
+                        class="font-serif text-2xl lg:text-3xl font-bold tracking-widest text-gold leading-none">L'ÉTOILE
+                        DUZIKAY</span>
+                    <span class="text-[9px] tracking-[0.3em] uppercase text-gray-300 font-light mt-1">Haute Cuisine
+                        Française</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm uppercase tracking-widest">
+                <a href="index.html" class="text-cream hover:text-gold transition-colors py-1">Trang Chủ</a>
+                <a href="introducing.html" class="text-cream hover:text-gold transition-colors py-1">Giới Thiệu</a>
+                <a href="menu.html" class="text-cream hover:text-gold transition-colors py-1">Thực Đơn</a>
+                <a href="space.html" class="text-cream hover:text-gold transition-colors py-1">Không Gian</a>
+                <a href="contacting.html" class="text-cream hover:text-gold transition-colors py-1">Liên Hệ</a>
+                <a href="login.html" class="text-cream hover:text-gold transition-colors py-1">Đăng ký</a>
+            </nav>
+
+            <!-- CTA Header Button -->
+            <div class="hidden lg:block">
+                <a href="booking.html"
+                    class="inline-block px-6 py-2.5 border border-gold text-gold hover:bg-gold hover:text-wine-900 font-medium text-xs uppercase tracking-widest transition-all duration-300 rounded-sm shadow-lg shadow-gold/10">
+                    <i class="fa-regular fa-calendar-check mr-2"></i>Đặt Bàn
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-gold text-2xl focus:outline-none">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu"
+            class="hidden md:hidden absolute top-full left-0 w-full bg-wine-900/95 backdrop-blur-xl border-b border-gold/30 py-6 px-8 flex flex-col space-y-4 text-center">
+            <a href="index.html"
+                class="text-cream hover:text-gold text-lg font-serif tracking-wider uppercase py-2">Trang Chủ</a>
+            <a href="introducing.html"
+                class="text-cream hover:text-gold text-lg font-serif tracking-wider uppercase py-2">Giới Thiệu</a>
+        <a href="menu.html"
+                class="text-cream hover:text-gold text-lg font-serif tracking-wider uppercase py-2">Thực Đơn</a>
+                <a href="space.html"
+                    class="text-cream hover:text-gold text-lg font-serif tracking-wider uppercase py-2">Không Gian</a>
+                <a href="contacting.html"
+                    class="text-cream hover:text-gold text-lg font-serif tracking-wider uppercase py-2">Liên Hệ</a>
+                <a href="booking.html"
+                    class="mt-4 px-6 py-3 bg-gold text-wine-900 font-bold uppercase tracking-widest text-sm rounded-sm text-center">
+                    Đặt Bàn Trực Tuyến
+                </a>
+        </div>
+    </header>
+<body class="bg-charcoal text-cream font-sans antialiased selection:bg-wine selection:text-gold pt-28">
+
+    <section class="py-16 px-6 lg:px-12 bg-charcoal">
+        <div class="max-w-5xl mx-auto">
+            <div class="glass-panel p-8 sm:p-12 md:p-16 rounded-xl border border-gold/40 shadow-2xl relative">
+                
+                <div class="text-center max-w-xl mx-auto mb-10">
+                    <span class="text-xs uppercase tracking-[0.3em] text-gold font-semibold">Đặt Bàn Trực Tuyến</span>
+                    <h1 class="font-serif text-3xl sm:text-5xl font-bold text-cream mt-2">Dành Riêng Cho Bạn</h1>
+                    <p class="text-gray-400 text-xs sm:text-sm mt-2">Vui lòng đặt bàn trước ít nhất 24h để nhà hàng chuẩn bị trải nghiệm tốt nhất.</p>
+                </div>
+
+                <form id="reservation-form" onsubmit="handleReservationSubmit(event)" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-gold mb-2 font-medium">Họ & Tên *</label>
+                            <input type="text" required placeholder="Nguyễn Văn A" class="w-full bg-wine-900/40 border border-gold/30 rounded-sm px-4 py-3 text-cream focus:outline-none focus:border-gold transition-colors text-sm">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-gold mb-2 font-medium">Số Điện Thoại *</label>
+                            <input type="tel" required placeholder="0901 234 567" class="w-full bg-wine-900/40 border border-gold/30 rounded-sm px-4 py-3 text-cream focus:outline-none focus:border-gold transition-colors text-sm">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-gold mb-2 font-medium">Ngày Đặt *</label>
+                            <input type="date" required class="w-full bg-wine-900/40 border border-gold/30 rounded-sm px-4 py-3 text-cream focus:outline-none focus:border-gold transition-colors text-sm">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-gold mb-2 font-medium">Khung Giờ *</label>
+                            <select required class="w-full bg-wine-900/40 border border-gold/30 rounded-sm px-4 py-3 text-cream focus:outline-none focus:border-gold transition-colors text-sm">
+                                <option value="" class="bg-charcoal text-cream">Chọn khung giờ</option>
+                                <option value="17:30" class="bg-charcoal text-cream">17:30 - Ngắm Hoàng Hôn</option>
+                                <option value="18:30" class="bg-charcoal text-cream">18:30 - Ăn Tối Sang Trọng</option>
+                                <option value="19:30" class="bg-charcoal text-cream">19:30 - Khung Giờ Cao Điểm</option>
+                                <option value="20:30" class="bg-charcoal text-cream">20:30 - Tiệc Đêm Thành Phố</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-gold mb-2 font-medium">Số Lượng Khách *</label>
+                            <select required class="w-full bg-wine-900/40 border border-gold/30 rounded-sm px-4 py-3 text-cream focus:outline-none focus:border-gold transition-colors text-sm">
+                                <option value="2" class="bg-charcoal text-cream">2 Khách (Bàn Đôi Lãng Mạn)</option>
+                                <option value="4" class="bg-charcoal text-cream">4 Khách (Bàn Gia Đình/Đối Tác)</option>
+                                <option value="6" class="bg-charcoal text-cream">6 Khách (Nhóm Bạn)</option>
+                                <option value="8+" class="bg-charcoal text-cream">Trên 8 Khách (Phòng VIP Private)</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-gold mb-2 font-medium">Vị Trí Ưu Tiên</label>
+                            <select class="w-full bg-wine-900/40 border border-gold/30 rounded-sm px-4 py-3 text-cream focus:outline-none focus:border-gold transition-colors text-sm">
+                                <option value="window" class="bg-charcoal text-cream">Cạnh Cửa Kính View City Panorama</option>
+                                <option value="vip" class="bg-charcoal text-cream">Khu Vực Rèm Nhung VIP Riêng Tư</option>
+                                <option value="center" class="bg-charcoal text-cream">Khu Vực Trung Tâm Sang Trọng</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-gold mb-2 font-medium">Yêu Cầu Đặc Biệt (Dịp kỷ niệm, dị ứng thực phẩm...)</label>
+                        <textarea rows="3" placeholder="Ví dụ: Kỷ niệm ngày cưới, trang trí thêm hoa tươi..." class="w-full bg-wine-900/40 border border-gold/30 rounded-sm px-4 py-3 text-cream focus:outline-none focus:border-gold transition-colors text-sm"></textarea>
+                    </div>
+
+                    <div class="text-center pt-4">
+                        <button type="submit" class="w-full sm:w-auto px-12 py-4 bg-gradient-to-r from-gold via-gold-light to-gold-dark text-wine-900 font-bold uppercase tracking-widest text-xs rounded-sm hover:shadow-[0_0_30px_rgba(212,175,55,0.6)] transition-all cursor-pointer">
+                            Xác Nhận Đặt Bàn Ngay
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </section>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
